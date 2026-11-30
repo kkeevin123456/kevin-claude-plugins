@@ -36,7 +36,8 @@ Write these in the outline, then build exactly them:
 ## 4. Every action has a visible text button
 
 - Scenarios are chips in the left column, never only a click on the stage.
-- Keyboard: ← → / PageUp PageDown change slides, Home / End jump, 1–9 go to a slide.
+- Keyboard: ← → / PageUp PageDown change slides, ↑ ↓ step through the current slide's scenarios,
+  Home / End jump, 1–9 go to a slide.
 - `window.deck` exposes the same actions to scripts (see engine-api.md).
 
 ## 5. Motion is a tween, never a cut

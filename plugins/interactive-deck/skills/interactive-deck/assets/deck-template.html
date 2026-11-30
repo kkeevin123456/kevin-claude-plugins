@@ -549,6 +549,13 @@ const SLIDES = [
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (['ArrowRight', 'PageDown'].includes(e.key)) { go(cur + 1); e.preventDefault(); }
     else if (['ArrowLeft', 'PageUp'].includes(e.key)) { go(cur - 1); e.preventDefault(); }
+    else if (['ArrowDown', 'ArrowUp'].includes(e.key)) {
+      // ↓ ↑ step through the current slide's scenarios (stops at the first and last)
+      const s = SLIDES[cur], ids = s.scenarios.map((x) => x.id), i = ids.indexOf(scen[s.id]);
+      const j = Math.max(0, Math.min(ids.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)));
+      if (j !== i) setScenario(ids[j]);
+      e.preventDefault();
+    }
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(SLIDES.length - 1);
     else if (/^[1-9]$/.test(e.key)) go(+e.key - 1);
