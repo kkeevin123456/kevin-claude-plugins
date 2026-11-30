@@ -81,6 +81,13 @@ stage highlights. The skill drives the workflow:
    the screenshots until clean;
 5. publish as an artifact, or hand over the HTML path.
 
+**`feature-explain`** (same plugin) is for explaining a feature to someone who doesn't get it
+yet. It reuses the engine and changes what goes on the slides: start from the reader's questions
+in their words, carry one worked example through the deck and produce its real artifacts
+(request/response bodies, computed hashes, decoded tokens, command output), step through each
+mechanism with `0 → 1 → 2` chips, introduce at most two new terms per slide, and end with a Q&A
+slide that grows as the reader asks follow-ups.
+
 Every deck exposes `window.deck.go(n)`, `setScenario(id)` and `setTheme('dark')` for scripted
 control. The 3D stage is infrastructure only (camera tweens, theme-aware labels, focus
 colouring); each deck builds its own objects — see `references/three-examples.md`.
