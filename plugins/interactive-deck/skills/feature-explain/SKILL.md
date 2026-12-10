@@ -15,6 +15,9 @@ fact onto each slide. This skill fixes both, on top of the `interactive-deck` en
 **REQUIRED SUB-SKILL:** `interactive-deck:interactive-deck` — use its template, engine API,
 verifier and publish steps unchanged. This skill only changes what goes on the slides.
 
+Reviewing MRs or PRs that are already open (which MR builds what, merge order, where to read
+the code) → `interactive-deck:mr-explain` instead.
+
 ## The recipe
 
 ### 1. Write down the reader's questions first

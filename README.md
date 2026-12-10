@@ -88,6 +88,15 @@ in their words, carry one worked example through the deck and produce its real a
 mechanism with `0 → 1 → 2` chips, introduce at most two new terms per slide, and end with a Q&A
 slide that grows as the reader asks follow-ups.
 
+**`mr-explain`** (same plugin) is for reviewing MRs that are already open, especially a stack of
+them across several repos ("MR 要怎麼看", "做投影片讓我 review 這些 MR"). Same engine, different
+recipe: a `你以為 | 實際上` slide for why the MRs look confusing, an architecture map where each box
+is tagged with the MR that builds it, the merge order per repo (arrows to the target branch,
+①②③), the real `git worktree list` with a `code <path>` per MR, one flow slide per MR whose
+steps show `path:line ⟨Function⟩` grepped at a named commit, a directory slide for deploy-only
+MRs, a reading order per MR, and Q&A. Facts come from the forge API and git. After every push
+the deck is rebuilt and republished to the same URL.
+
 Every deck exposes `window.deck.go(n)`, `setScenario(id)` and `setTheme('dark')` for scripted
 control. The 3D stage is infrastructure only (camera tweens, theme-aware labels, focus
 colouring); each deck builds its own objects — see `references/three-examples.md`.
