@@ -92,6 +92,20 @@ Every deck exposes `window.deck.go(n)`, `setScenario(id)` and `setTheme('dark')`
 control. The 3D stage is infrastructure only (camera tweens, theme-aware labels, focus
 colouring); each deck builds its own objects — see `references/three-examples.md`.
 
+### `quick-summary`
+
+Paste-ready summaries of the session's work, triggered by asking for one in your own words
+("整理今天做的事給主管看", "daily report", "目前做了哪些、正在做啥、再來的規劃"). It picks one of two
+shapes from the request:
+
+- **Daily report**: one block per work item (plain name, MR number, state, 1–3 bullets on what
+  was built), then the tests as `<check>：<outcome>` lines, then at most 3 next steps.
+- **Progress status**: 已完成 / 正在做 / 接下來 / 你要做的, each a flat list of at most 5
+  one-line bullets.
+
+Internal codes (gate names, check IDs, review thread numbers, commit hashes, commands, config
+fields) are translated into what they mean or dropped; MR and ticket numbers stay.
+
 ## Requirements
 
 `feature-flow` delegates to skills from two other plugins, so install these first:

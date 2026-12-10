@@ -41,6 +41,13 @@
       "description": "Screenshot annotation for web apps: capture every screen, let the team mark UI bugs on the shots, then have Claude fix them and verify with before/after captures.",
       "source": "./plugins/ui-audit",
       "category": "workflow"
+    },
+    {
+      "name": "quick-summary",
+      "displayName": "Quick Summary",
+      "description": "Paste-ready work summaries from the current session: a daily report a manager can read, or a done / in progress / next status — plain words, no internal codes, tests as outcomes.",
+      "source": "./plugins/quick-summary",
+      "category": "productivity"
     }
   ]
 }

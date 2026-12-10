@@ -1,0 +1,13 @@
+{
+  "name": "quick-summary",
+  "version": "0.1.0",
+  "description": "Paste-ready work summaries from the current session: a daily report a manager can read, or a done / in progress / next status, in plain words with no internal codes.",
+  "author": {
+    "name": "kkeevin123456",
+    "url": "https://github.com/kkeevin123456"
+  },
+  "homepage": "https://github.com/kkeevin123456/kevin-claude-plugins",
+  "repository": "https://github.com/kkeevin123456/kevin-claude-plugins",
+  "license": "MIT",
+  "keywords": ["summary", "daily-report", "status", "standup", "progress"]
+}
