@@ -1,6 +1,6 @@
 ---
 name: feature-explain
-description: Use when someone says they don't understand a feature, design, protocol or flow and asks to have it explained (我看不懂、搞不清楚在做什麼、可以解釋一下嗎、做投影片讓我理解、walk me through how X works), or keeps asking follow-up questions about the same system — explanation decks for a reader who has to act on or discuss the thing, not a results report.
+description: Use when someone says they don't understand a feature, design, protocol or flow and asks to have it explained (我看不懂、搞不清楚在做什麼、可以解釋一下嗎、做投影片讓我理解、walk me through how X works), or keeps asking follow-up questions about the same system, or wants a deck to propose a design for review (提案、設計說明) — explanation decks for a reader who has to act on or discuss the thing, not a results report.
 ---
 
 # Feature Explain
@@ -49,6 +49,12 @@ A mechanism slide is a sequence the reader steps through with chips labelled `0 
 | a config or value layering | the real file snippets and the final merged value |
 | a command or tool | the exact command line and its real output lines |
 | a failure | the real error text next to the step that produced it |
+| a cryptographic check (signature, MAC, key derivation) | the formula, the real values, and a short proof of the property it gives: what someone without the key would have to compute, and why they can't |
+
+When the system has a lifecycle, list its paths first, then give **each path its own flow slide**
+with its own chips. Variants are separate paths: join, re-join to the same owner, re-join to
+another owner, reset, remove is five slides, not three. Two paths never share a slide, and a
+slide that says "on re-join, step 3 differs…" is not a flow slide.
 
 Put artifacts in a `<pre>` on the stage (add a deck-local `<style>` inside DECK:LAYERS). The
 left column says in one or two sentences what the step means.
@@ -58,6 +64,10 @@ left column says in one or two sentences what the step means.
 A term the reader may not know (authz, cursor, operator, digest, nonce, tenant…) gets, the
 first time it appears: a plain-language meaning, an everyday analogy, and the instance from the
 worked example. At most two new terms per slide. A slide that needs more is two slides.
+
+Terms that appear only on the stage count too: a box label, a chip, an arrow label or an artifact
+field (bearer, subject, bucket, operator, claim…) is introduced on the first slide where it is
+drawn, in the left column, the same way.
 
 ### 5. Keep the text short and in the right place
 
@@ -70,19 +80,43 @@ worked example. At most two new terms per slide. A slide that needs more is two 
 ### 6. Order the deck
 
 1. Why it exists — the problem it solves, shown as before/after.
-2. The whole flow on one stage, one step per chip.
-3. One slide per mechanism the reader asked about (recipe 3).
-4. What it means for the reader: when they must act, what they decide.
-5. A Q&A slide: question cards in the reader's words, each with a one-line answer and the slide
+2. **Architecture map** — every component on one stage: what each one owns, what it talks to,
+   over what. Boxes and labelled arrows, no steps yet. Every later flow slide highlights a path
+   on this same map.
+3. The whole flow on one stage, one step per chip — or one flow slide per lifecycle path
+   (recipe 3).
+4. One slide per mechanism the reader asked about (recipe 3).
+5. **Design rationale** — required when the deck proposes or reviews a design. For each layer or
+   component: why it exists and what breaks without it; how common systems in the industry solve
+   the same problem, to show whether this design is over- or under-built; and a status table
+   `已定 | 未定 | 待驗證`.
+6. What it means for the reader: when they must act, what they decide.
+7. A Q&A slide: question cards in the reader's words, each with a one-line answer and the slide
    that explains it.
+8. **補充** — side questions that are off the main path, each on its own slide at the end. A side
+   question already answered on a main slide gets a Q&A card pointing to `見第 N 頁`, not a new
+   slide.
 
-First version: 5–7 slides. More only when the reader asks.
+First version: the main path (1–7) only — one slide per lifecycle path, and otherwise as few as
+the reader's questions need. 補充 grows only with the reader's side questions.
 
 ### 7. When the reader asks a follow-up
 
-Answer in the chat first (short, with the concrete example). Then fold the answer into the slide
-that owns that topic — a new scenario or a corrected table — and add a Q&A card. Republish to the
-same URL. The deck grows with the reader's questions.
+Answer in the chat first (short, with the concrete example). Then put the answer in the deck and
+republish to the same URL:
+
+| The follow-up is | Put it |
+|---|---|
+| about a topic a main slide owns | into that slide — a new scenario or a corrected table — plus a Q&A card |
+| already answered on a slide | a Q&A card pointing to `見第 N 頁` |
+| a side question off the main path | a new slide in 補充 |
+
+**Restructure instead of appending** when any of these is true: 5 or more slides were added since
+the deck was built or last restructured, two slides explain the same thing, the reader says it
+is too long or hard to follow, or a design decision was made that the deck was still comparing
+options for. Build the restructured deck as a **new artifact**; keep the old one until
+the reader confirms the new one, then delete it. Once a design is decided, the new deck drops the
+rejected options' slides and scenarios — the rationale slide covers the chosen design only.
 
 ## Example: one mechanism slide
 
@@ -110,7 +144,8 @@ The values were computed for this deck, not invented.
 ## Before building: the outline
 
 Show the `interactive-deck` outline, plus for each slide: the reader question it answers and the
-real artifact it shows. Wait for approval.
+real artifact it shows. Mark which slide is the architecture map, which are lifecycle flows, and
+(for a design) which is the rationale. Wait for approval.
 
 ## Common mistakes
 
@@ -122,3 +157,9 @@ real artifact it shows. Wait for approval.
 | `review-gate.sh:51` in the reader-facing text | Move it to the `src` line |
 | Different example values on each slide | One worked example end to end |
 | Answering a follow-up only in chat | Also fold it into the deck and the Q&A slide |
+| Only flow steps, no picture of the components | An architecture map slide before the first flow |
+| Re-join, reset and remove described as "differences" on the join slide | One flow slide per lifecycle path |
+| `bearer` drawn on an arrow and never explained | Stage terms are introduced like any other term |
+| A signature shown as "verified ✓" | Formula, real values, and why a forger can't produce it |
+| Every follow-up appended until the deck repeats itself | Restructure into a new artifact; delete the old one after the reader confirms |
+| A side question inserted mid-flow | Move it to 補充, or point to the slide that already answers it |
